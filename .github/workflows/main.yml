@@ -14,4 +14,4 @@ jobs:
         GIT_EMAIL: lalala@lalala.wtf
         MAX_DAYS: 365
         MIN_COMMITS_PER_DAY: 5
-        MAX_COMMITS_PER_DAY: 10
+        MAX_COMMITS_PER_DAY: 7
