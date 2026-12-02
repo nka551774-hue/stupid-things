@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0620" />
+  <link rel="icon" href="data:," />
+  <title>Rug Dodge — Don't get rugged. Stack SOL.</title>
+  <meta name="description" content="Rug Dodge: a one-thumb arcade dodger on Solana. Dodge the rugs, stack SOL, don't get rekt." />
+  <!-- Play.fun SDK integration (see game.js OGP_CONFIG).
+       PLACEHOLDER: replace YOUR_API_KEY below and YOUR_GAME_ID in game.js
+       with the real values from play.fun (Create Game) before publishing. -->
+  <meta name="x-ogp-key" content="YOUR_API_KEY" />
+  <script src="https://sdk.play.fun"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #0b0620;
+      overflow: hidden;
+      touch-action: none;
+      -webkit-user-select: none; user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    #game-container { width: 100%; height: 100%; }
+    #game-container canvas { display: block; margin: 0 auto; }
+    #loading {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      color: #9d8cff; background: #0b0620; z-index: 10;
+      font-size: 15px; letter-spacing: 2px; text-align: center; padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">LOADING RUG DODGE…</div>
+  <div id="game-container"></div>
+  <script src="./phaser.min.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
