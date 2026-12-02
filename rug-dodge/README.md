@@ -15,7 +15,7 @@ stack SOL, don't get rekt.
 
 ## Tech
 
-- Phaser 3 (vendored `phaser.min.js`, no build step), all art procedural
+- Phaser 3 (CDN primary, vendored `phaser.min.js` fallback, no build step), all art procedural
   (no image files), all music/SFX synthesized with raw WebAudio (no audio
   files). Single self-contained static site: `index.html` + `game.js` +
   `phaser.min.js`.

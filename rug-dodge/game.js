@@ -841,6 +841,16 @@ const config = {
   scene: [RugDodgeScene],
 };
 
-window.addEventListener('load', () => {
-  new Phaser.Game(config);
-});
+/* Boot once Phaser is available (CDN script loads async). Retries for 15s. */
+(function boot(attempts) {
+  if (typeof Phaser !== 'undefined') {
+    new Phaser.Game(config);
+    return;
+  }
+  if (attempts <= 0) {
+    const el = document.getElementById('loading');
+    if (el) el.textContent = 'FAILED TO LOAD — check your connection and reload.';
+    return;
+  }
+  setTimeout(function () { boot(attempts - 1); }, 100);
+})(150);

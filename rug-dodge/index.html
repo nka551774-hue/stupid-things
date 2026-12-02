@@ -35,7 +35,19 @@
 <body>
   <div id="loading">LOADING RUG DODGE…</div>
   <div id="game-container"></div>
-  <script src="./phaser.min.js"></script>
+  <script>
+    // Load Phaser 3 from CDN; fall back to the vendored copy if the CDN fails.
+    (function () {
+      var s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js';
+      s.onerror = function () {
+        var f = document.createElement('script');
+        f.src = './phaser.min.js';
+        document.head.appendChild(f);
+      };
+      document.head.appendChild(s);
+    })();
+  </script>
   <script src="./game.js"></script>
 </body>
 </html>
