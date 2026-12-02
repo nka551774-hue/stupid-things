@@ -1,66 +1,126 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b0620" />
-  <link rel="icon" href="data:," />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0620">
+  <meta name="description" content="Dodge rugs, collect SOL, and stack your score in Rug Dodge.">
+  <meta name="x-ogp-key" content="YOUR_API_KEY">
+  <link rel="icon" href="data:,">
   <title>Rug Dodge — Don't get rugged. Stack SOL.</title>
-  <meta name="description" content="Rug Dodge: a one-thumb arcade dodger on Solana. Dodge the rugs, stack SOL, don't get rekt." />
-  <!-- Play.fun SDK integration (see game.js OGP_CONFIG).
-       PLACEHOLDER: replace YOUR_API_KEY below and YOUR_GAME_ID in game.js
-       with the real values from play.fun (Create Game) before publishing. -->
-  <meta name="x-ogp-key" content="YOUR_API_KEY" />
   <script src="https://sdk.play.fun"></script>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body {
-      width: 100%; height: 100%;
-      background: #0b0620;
-      overflow: hidden;
-      touch-action: none;
-      -webkit-user-select: none; user-select: none;
+    * {
+      box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
     }
-    #game-container { width: 100%; height: 100%; }
-    #game-container canvas { display: block; margin: 0 auto; }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #0b0620;
+      color: #fff;
+      touch-action: none;
+    }
+
+    #game-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0b0620;
+    }
+
+    #game-container canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
     #loading {
-      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
-      color: #9d8cff; background: #0b0620; z-index: 10;
-      font-size: 15px; letter-spacing: 2px; text-align: center; padding: 20px;
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #0b0620;
+      color: #f5c84c;
+      font: 700 16px/1.4 system-ui, sans-serif;
+      letter-spacing: 0.12em;
+      text-align: center;
     }
   </style>
 </head>
 <body>
-  <div id="loading">LOADING RUG DODGE…</div>
   <div id="game-container"></div>
+  <div id="loading">LOADING RUG DODGE…</div>
+
   <script>
-    // Load Phaser 3 from CDN (fallback: vendored copy), then load game.js.
-    // game.js is only injected after Phaser exists, so its
-    // `class ... extends Phaser.Scene` never runs too early.
     (function () {
-      function loadError() {
-        var el = document.getElementById('loading');
-        if (el) el.textContent = 'FAILED TO LOAD — check your connection and reload.';
+      var loading = document.getElementById('loading');
+
+      function showFailure() {
+        loading.textContent = 'FAILED TO LOAD — check your connection and reload.';
       }
+
+      window.addEventListener('error', function (event) {
+        if (loading && loading.style.display !== 'none') {
+          showFailure();
+        }
+      });
+
+      window.addEventListener('unhandledrejection', function () {
+        if (loading && loading.style.display !== 'none') {
+          showFailure();
+        }
+      });
+
       function loadGame() {
-        var g = document.createElement('script');
-        g.src = './game.js';
-        g.onerror = loadError;
-        document.head.appendChild(g);
+        if (!window.Phaser) {
+          showFailure();
+          return;
+        }
+
+        var gameScript = document.createElement('script');
+        gameScript.src = './game.js';
+        gameScript.onerror = showFailure;
+        document.body.appendChild(gameScript);
       }
-      var s = document.createElement('script');
-      s.src = 'https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js';
-      s.onload = loadGame;
-      s.onerror = function () {
-        var f = document.createElement('script');
-        f.src = './phaser.min.js';
-        f.onload = loadGame;
-        f.onerror = loadError;
-        document.head.appendChild(f);
+
+      function loadFallback() {
+        var fallback = document.createElement('script');
+        fallback.src = './phaser.min.js';
+        fallback.onload = function () {
+          if (window.Phaser) {
+            loadGame();
+          } else {
+            showFailure();
+          }
+        };
+        fallback.onerror = showFailure;
+        document.head.appendChild(fallback);
+      }
+
+      var phaser = document.createElement('script');
+      phaser.src = 'https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js';
+      phaser.onload = function () {
+        if (window.Phaser) {
+          loadGame();
+        } else {
+          loadFallback();
+        }
       };
-      document.head.appendChild(s);
+      phaser.onerror = loadFallback;
+      document.head.appendChild(phaser);
     })();
   </script>
 </body>

@@ -1,7 +1,11 @@
-# Rug Dodge 🪙
+# Rug Dodge 🪙 (v2)
 
 A one-thumb arcade dodger for [play.fun](https://play.fun): dodge the rugs,
 stack SOL, don't get rekt.
+
+v2 was rebuilt from scratch through the DeepSeek → GPT → DeepSeek pipeline:
+DeepSeek wrote the build plan, GPT wrote all the game code, and the code was
+reviewed, fixed and re-verified before this deploy. Same game, fresh code.
 
 ## Play
 
@@ -30,7 +34,7 @@ stack SOL, don't get rekt.
 1. On play.fun, **Create Game** and note the **Game ID** and **API key**.
 2. In `index.html`, replace `YOUR_API_KEY` in the
    `<meta name="x-ogp-key">` tag.
-3. In `game.js`, replace `YOUR_GAME_ID` in `OGP_CONFIG` (same API key value).
+3. In `game.js`, replace `YOUR_GAME_ID` in `GAME_CONFIG` (same API key value).
 4. Redeploy. The points widget and `endGame()` login modal then work live.
 5. To publish: claim ownership with the meta tag play.fun gives you, then
    optionally launch a playcoin (costs ~0.07 SOL, paid from your own wallet).
@@ -38,8 +42,8 @@ stack SOL, don't get rekt.
 ## Local dev / QA
 
 ```bash
-python3 -m http.server 8901   # then open http://127.0.0.1:8901/
-node qa.js http://127.0.0.1:8901/index.html   # headless Playwright checks
+python3 -m http.server 8902   # then open http://127.0.0.1:8902/
+node qa.js http://127.0.0.1:8902/index.html   # headless Playwright checks
 ```
 
 `qa.js` needs `playwright-core` and a Chromium build; screenshots land in
